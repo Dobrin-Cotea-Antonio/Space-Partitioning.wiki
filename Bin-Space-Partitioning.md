@@ -7,11 +7,15 @@ The data structure partitions a region of the 2D plane into uniform-sized bins. 
 ### Evaluation Proposal:
 I will be creating AABB collision detection in C++ for a 2D custom framework using sfml as a base and I will be comparing the performance difference between using and not using space partitioning.
 
+### Conducting the test
+To make the tests easier to conduct, I decided on having a single object that moves. I will also not use any sprites to render the objects the colliders are attached to, so I can save some performance (the performance more than doubles when I am not rendering them).
+
 ### Hypothesis
 In most cases, the bin space partitioning method will save a lot of performance, but there are some edge cases:
 1. one region contains most of the colliders in the scene
-2. when very few colliders are present
+2. when very few colliders are present - which becomes irrelevant since the framerate will be incredibly high anyway
 
 ### Evaluation
+From the results, we can see that space partitioning increases performance by roughly 50% in all test cases. Despite my hypothesis, I will not be testing with a very low number of colliders because the framerate will be so high that it will be impossible to get proper results from it.
 
-### Conclusion
+Although the results were very good, I have to say that they are slightly biased. The Bin Space Partitioning algorithm was tested under ideal circumstances by evenly spreading all the colliders. Thus, each bin had the same number of colliders in it. If all colliders where to be placed in the same bin the algorithm would perform worse than the brute force method because of its overhead.
