@@ -16,6 +16,13 @@ In most cases, the bin space partitioning method will save a lot of performance,
 2. when very few colliders are present - which becomes irrelevant since the framerate will be incredibly high anyway
 
 ### Evaluation
+![image](https://github.com/Dobrin-Cotea-Antonio/Space-Partitioning/assets/125279538/c93bed63-189f-4e0c-97c6-fdcef4b9272d)
+In the first set of tests, I split the scene into 16 (4 by 4) bins, in which I evenly split all the colliders.
+
 From the results, we can see that space partitioning increases performance by roughly 50% in all test cases. Despite my hypothesis, I will not be testing with a very low number of colliders because the framerate will be so high that it will be impossible to get proper results from it.
+
+![image](https://github.com/Dobrin-Cotea-Antonio/Space-Partitioning/assets/125279538/aa5c4178-86c9-4885-a843-0f751e83e870)
+In this set of tests, I split the scene into 100 (10 by 10) bins, in which I evenly split all the colliders.
+From the results, we can see that space partitioning increased performance by roughly 100% in all test cases.
 
 Although the results were very good, I have to say that they are slightly biased. The Bin Space Partitioning algorithm was tested under ideal circumstances by evenly spreading all the colliders. Thus, each bin had the same number of colliders in it. If all colliders where to be placed in the same bin the algorithm would perform worse than the brute force method because of its overhead.
