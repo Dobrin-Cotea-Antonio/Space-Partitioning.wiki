@@ -32,4 +32,5 @@ Although the results were very good, I have to say that they are slightly biased
 
 ### Sources
 [1] Wikipedia contributors. (2022, March 11). Bin (computational geometry) . Wikipedia. https://en.wikipedia.org/wiki/Bin_(computational_geometry)
+
 [2] Spatial partition · Optimization patterns · Game programming patterns . (nd). https://gameprogrammingpatterns.com/spatial-partition.html
