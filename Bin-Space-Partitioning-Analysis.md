@@ -2,7 +2,9 @@
 ### Description:
 In computational geometry, the bin is a data structure that allows efficient region queries. Each time a data point falls into a bin, the frequency of that bin is increased by one. For example, if there are some axis-aligned rectangles on a 2D plane, the structure can answer the question, "Given a query rectangle, what are the rectangles intersecting it?" In the example, A, B, C, D, E and F are existing rectangles, so the query with the rectangle Q should return C, D, E and F, if we define all rectangles as closed intervals.
 
-The data structure partitions a region of the 2D plane into uniform-sized bins. The bounding box of the bins encloses all candidate rectangles to be queried. All the bins are arranged in a 2D array. All the candidates are also represented as 2D arrays. The size of a candidate's array is the number of bins it intersects.
+The data structure partitions a region of the 2D plane into uniform-sized bins. The bounding box of the bins encloses all candidate rectangles to be queried. All the bins are arranged in a 2D array. All the candidates are also represented as 2D arrays. The size of a candidate's array is the number of bins it intersects.[1]
+
+Bin partitioning is faster to update when objects change their position. Memory usage is constant. Since adding new objects doesn’t require creating new partitions, the memory used by the spatial partition can often be fixed ahead of time. When an object moves, the data structure needs to be updated to find the object in its new location. With a hierarchical spatial partition, this can mean adjusting several layers of the hierarchy.[2]
 
 ### Evaluation Proposal:
 I will be creating AABB collision detection in C++ for a 2D custom framework using sfml as a base and I will be comparing the performance difference between using and not using space partitioning.
@@ -27,3 +29,7 @@ From the results, we can see that space partitioning increased performance by ro
 Despite the framerate being a lot higher in the second test, a noticeable difference was that the compile time difference was huge. Since all colliders need to be placed into a bin when they are created, by checking all bins, the compile time difference was more than 5 seconds in the 6401 collider case.
 
 Although the results were very good, I have to say that they are slightly biased. The Bin Space Partitioning algorithm was tested under ideal circumstances by evenly spreading all the colliders. Thus, each bin had the same number of colliders in it. If all colliders where to be placed in the same bin the algorithm would perform worse than the brute force method because of its overhead.
+
+### Sources
+[1] Wikipedia contributors. (2022, March 11). Bin (computational geometry) . Wikipedia. https://en.wikipedia.org/wiki/Bin_(computational_geometry)
+[2] Spatial partition · Optimization patterns · Game programming patterns . (nd). https://gameprogrammingpatterns.com/spatial-partition.html
