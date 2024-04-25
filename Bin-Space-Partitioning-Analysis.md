@@ -26,7 +26,7 @@ From the results, we can see that space partitioning increases performance by ro
 ![image](https://github.com/Dobrin-Cotea-Antonio/Space-Partitioning/assets/125279538/aa5c4178-86c9-4885-a843-0f751e83e870)
 In this set of tests, I split the scene into 100 (10 by 10) bins, in which I evenly split all the colliders.
 From the results, we can see that space partitioning increased performance by roughly 70% in all test cases.
-Despite the framerate being a lot higher in the second test, a noticeable difference was that the compile time difference was huge. Since all colliders need to be placed into a bin when they are created, by checking all bins, the compile time difference was more than 5 seconds in the 6401 collider case.
+Despite the framerate being a lot higher in the second test, a noticeable difference was that the compile time difference was huge. Since all colliders need to be placed into a bin when they are created, by checking the collider against all bins, the compile time difference was more than 5 seconds in the 6401 collider case.
 
 Although the results were very good, I have to say that they are slightly biased. The Bin Space Partitioning algorithm was tested under ideal circumstances by evenly spreading all the colliders. Thus, each bin had the same number of colliders in it. If all colliders where to be placed in the same bin the algorithm would perform worse than the brute force method because of its overhead.
 
